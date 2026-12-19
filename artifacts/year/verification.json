@@ -1,0 +1,10 @@
+{
+  "bytes": {
+    "silver/trips2024": 142849270,
+    "gold/hourly2024": 4269578
+  },
+  "within_file_extra_zone_second": 1640374,
+  "pairs_checked": 263520,
+  "histories_checked": 248340,
+  "match": true
+}

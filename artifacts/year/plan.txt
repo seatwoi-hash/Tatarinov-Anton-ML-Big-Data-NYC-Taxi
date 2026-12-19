@@ -1,0 +1,87 @@
+AdaptiveSparkPlan isFinalPlan=false
++- Project [zone#676, hour#1100, y#1299L, dst#1294, hod#1304, dow#1305, month#1306, weekend#1307, lag1#1308L, lag3#1309L, lag24#1310L, lag168#1311L, avg3#1313, avg24#1315, avg168#1317, full_history#1319, dst_window#1321, (full_history#1319 AND NOT dst_window#1321) AS eligible#1342, CASE WHEN (month#1306 <= 10) THEN train WHEN (month#1306 = 11) THEN validation ELSE test END AS split#1361]
+   +- Project [zone#676, hour#1100, y#1299L, dst#1294, hod#1304, dow#1305, month#1306, weekend#1307, lag1#1308L, lag3#1309L, lag24#1310L, lag168#1311L, avg3#1313, avg24#1315, avg168#1317, (_we7#1323L = 168) AS full_history#1319, (_we8#1324 = 1) AS dst_window#1321]
+      +- Window [lag(y#1299L, -1, null) windowspecdefinition(zone#676, hour#1100 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -1, -1)) AS lag1#1308L, lag(y#1299L, -3, null) windowspecdefinition(zone#676, hour#1100 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -3, -3)) AS lag3#1309L, lag(y#1299L, -24, null) windowspecdefinition(zone#676, hour#1100 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -24, -24)) AS lag24#1310L, lag(y#1299L, -168, null) windowspecdefinition(zone#676, hour#1100 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -168, -168)) AS lag168#1311L, avg(y#1299L) windowspecdefinition(zone#676, hour#1100 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -3, -1)) AS avg3#1313, avg(y#1299L) windowspecdefinition(zone#676, hour#1100 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -24, -1)) AS avg24#1315, avg(y#1299L) windowspecdefinition(zone#676, hour#1100 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -168, -1)) AS avg168#1317, count(1) windowspecdefinition(zone#676, hour#1100 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -168, -1)) AS _we7#1323L, max(_w0#1322) windowspecdefinition(zone#676, hour#1100 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -168, currentrow$())) AS _we8#1324], [zone#676], [hour#1100 ASC NULLS FIRST]
+         +- Sort [zone#676 ASC NULLS FIRST, hour#1100 ASC NULLS FIRST], false, 0
+            +- Exchange hashpartitioning(zone#676, 16), ENSURE_REQUIREMENTS, [plan_id=1430]
+               +- Project [zone#676, hour#1100, y#1299L, dst#1294, hour(hour#1100, Some(UTC)) AS hod#1304, dayofweek(cast(hour#1100 as date)) AS dow#1305, month(cast(hour#1100 as date)) AS month#1306, dayofweek(cast(hour#1100 as date)) IN (1,7) AS weekend#1307, cast(dst#1294 as int) AS _w0#1322]
+                  +- Project [zone#676, hour#1100, CASE WHEN NOT cast(hour#1100 as string) IN (2024-03-10 02:00:00,2024-11-03 01:00:00) THEN coalesce(y#690L, 0) ELSE y#690L END AS y#1299L, cast(hour#1100 as string) IN (2024-03-10 02:00:00,2024-11-03 01:00:00) AS dst#1294]
+                     +- SortMergeJoin [zone#676, hour#1100], [zone#1286, hour#684], LeftOuter
+                        :- Sort [zone#676 ASC NULLS FIRST, hour#1100 ASC NULLS FIRST], false, 0
+                        :  +- Exchange hashpartitioning(zone#676, hour#1100, 16), ENSURE_REQUIREMENTS, [plan_id=1423]
+                        :     +- BroadcastNestedLoopJoin BuildRight, Cross
+                        :        :- InMemoryTableScan [zone#676]
+                        :        :     +- InMemoryRelation [zone#676, rides#803L], StorageLevel(disk, memory, deserialized, 1 replicas)
+                        :        :           +- AdaptiveSparkPlan isFinalPlan=true
+                                                +- == Final Plan ==
+                                                   TakeOrderedAndProject(limit=30, orderBy=[rides#803L DESC NULLS LAST,zone#676 ASC NULLS FIRST], output=[zone#676,rides#803L])
+                                                   +- *(2) HashAggregate(keys=[zone#676], functions=[sum(y#690L)], output=[zone#676, rides#803L])
+                                                      +- ShuffleQueryStage 1
+                                                         +- Exchange hashpartitioning(zone#676, 16), ENSURE_REQUIREMENTS, [plan_id=604]
+                                                            +- *(1) HashAggregate(keys=[zone#676], functions=[partial_sum(y#690L)], output=[zone#676, sum#852L])
+                                                               +- *(1) Project [zone#676, y#690L]
+                                                                  +- *(1) Filter (isnotnull(hour#684) AND (hour#684 < 2024-11-01 00:00:00))
+                                                                     +- TableCacheQueryStage 0
+                                                                        +- InMemoryTableScan [hour#684, y#690L, zone#676], [isnotnull(hour#684), (hour#684 < 2024-11-01 00:00:00)]
+                                                                              +- InMemoryRelation [zone#676, hour#684, y#690L], StorageLevel(disk, memory, deserialized, 1 replicas)
+                                                                                    +- AdaptiveSparkPlan isFinalPlan=true
+                                    +- == Final Plan ==
+                                       *(2) HashAggregate(keys=[zone#676, _groupingexpression#695], functions=[count(1)], output=[zone#676, hour#684, y#690L])
+                                       +- ShuffleQueryStage 0
+                                          +- Exchange hashpartitioning(zone#676, _groupingexpression#695, 16), ENSURE_REQUIREMENTS, [plan_id=481]
+                                             +- *(1) HashAggregate(keys=[zone#676, _groupingexpression#695], functions=[partial_count(1)], output=[zone#676, _groupingexpression#695, count#697L])
+                                                +- *(1) Project [zone#676, date_trunc(hour, ts#677, Some(UTC)) AS _groupingexpression#695]
+                                                   +- *(1) ColumnarToRow
+                                                      +- FileScan orc [zone#676,ts#677,year#678,month#679] Batched: true, DataFilters: [], Format: ORC, Location: InMemoryFileIndex(1 paths)[s3a://nyc-taxi/silver/trips2024], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<zone:int,ts:timestamp>
+                                    +- == Initial Plan ==
+                                       HashAggregate(keys=[zone#676, _groupingexpression#695], functions=[count(1)], output=[zone#676, hour#684, y#690L])
+                                       +- Exchange hashpartitioning(zone#676, _groupingexpression#695, 16), ENSURE_REQUIREMENTS, [plan_id=442]
+                                          +- HashAggregate(keys=[zone#676, _groupingexpression#695], functions=[partial_count(1)], output=[zone#676, _groupingexpression#695, count#697L])
+                                             +- Project [zone#676, date_trunc(hour, ts#677, Some(UTC)) AS _groupingexpression#695]
+                                                +- FileScan orc [zone#676,ts#677,year#678,month#679] Batched: true, DataFilters: [], Format: ORC, Location: InMemoryFileIndex(1 paths)[s3a://nyc-taxi/silver/trips2024], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<zone:int,ts:timestamp>
+                                                +- == Initial Plan ==
+                                                   TakeOrderedAndProject(limit=30, orderBy=[rides#803L DESC NULLS LAST,zone#676 ASC NULLS FIRST], output=[zone#676,rides#803L])
+                                                   +- HashAggregate(keys=[zone#676], functions=[sum(y#690L)], output=[zone#676, rides#803L])
+                                                      +- Exchange hashpartitioning(zone#676, 16), ENSURE_REQUIREMENTS, [plan_id=540]
+                                                         +- HashAggregate(keys=[zone#676], functions=[partial_sum(y#690L)], output=[zone#676, sum#852L])
+                                                            +- Project [zone#676, y#690L]
+                                                               +- Filter (isnotnull(hour#684) AND (hour#684 < 2024-11-01 00:00:00))
+                                                                  +- InMemoryTableScan [hour#684, y#690L, zone#676], [isnotnull(hour#684), (hour#684 < 2024-11-01 00:00:00)]
+                                                                        +- InMemoryRelation [zone#676, hour#684, y#690L], StorageLevel(disk, memory, deserialized, 1 replicas)
+                                                                              +- AdaptiveSparkPlan isFinalPlan=true
+                              +- == Final Plan ==
+                                 *(2) HashAggregate(keys=[zone#676, _groupingexpression#695], functions=[count(1)], output=[zone#676, hour#684, y#690L])
+                                 +- ShuffleQueryStage 0
+                                    +- Exchange hashpartitioning(zone#676, _groupingexpression#695, 16), ENSURE_REQUIREMENTS, [plan_id=481]
+                                       +- *(1) HashAggregate(keys=[zone#676, _groupingexpression#695], functions=[partial_count(1)], output=[zone#676, _groupingexpression#695, count#697L])
+                                          +- *(1) Project [zone#676, date_trunc(hour, ts#677, Some(UTC)) AS _groupingexpression#695]
+                                             +- *(1) ColumnarToRow
+                                                +- FileScan orc [zone#676,ts#677,year#678,month#679] Batched: true, DataFilters: [], Format: ORC, Location: InMemoryFileIndex(1 paths)[s3a://nyc-taxi/silver/trips2024], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<zone:int,ts:timestamp>
+                              +- == Initial Plan ==
+                                 HashAggregate(keys=[zone#676, _groupingexpression#695], functions=[count(1)], output=[zone#676, hour#684, y#690L])
+                                 +- Exchange hashpartitioning(zone#676, _groupingexpression#695, 16), ENSURE_REQUIREMENTS, [plan_id=442]
+                                    +- HashAggregate(keys=[zone#676, _groupingexpression#695], functions=[partial_count(1)], output=[zone#676, _groupingexpression#695, count#697L])
+                                       +- Project [zone#676, date_trunc(hour, ts#677, Some(UTC)) AS _groupingexpression#695]
+                                          +- FileScan orc [zone#676,ts#677,year#678,month#679] Batched: true, DataFilters: [], Format: ORC, Location: InMemoryFileIndex(1 paths)[s3a://nyc-taxi/silver/trips2024], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<zone:int,ts:timestamp>
+                        :        +- BroadcastExchange IdentityBroadcastMode, [plan_id=1419]
+                        :           +- Generate explode(org.apache.spark.sql.catalyst.expressions.UnsafeArrayData@6dc16db5), false, [hour#1100]
+                        :              +- Scan OneRowRelation[]
+                        +- Sort [zone#1286 ASC NULLS FIRST, hour#684 ASC NULLS FIRST], false, 0
+                           +- Filter (isnotnull(zone#1286) AND isnotnull(hour#684))
+                              +- InMemoryTableScan [zone#1286, hour#684, y#690L], [isnotnull(zone#1286), isnotnull(hour#684)]
+                                    +- InMemoryRelation [zone#1286, hour#684, y#690L], StorageLevel(disk, memory, deserialized, 1 replicas)
+                                          +- AdaptiveSparkPlan isFinalPlan=true
+                                             +- == Final Plan ==
+                                                *(2) HashAggregate(keys=[zone#676, _groupingexpression#695], functions=[count(1)], output=[zone#676, hour#684, y#690L])
+                                                +- ShuffleQueryStage 0
+                                                   +- Exchange hashpartitioning(zone#676, _groupingexpression#695, 16), ENSURE_REQUIREMENTS, [plan_id=481]
+                                                      +- *(1) HashAggregate(keys=[zone#676, _groupingexpression#695], functions=[partial_count(1)], output=[zone#676, _groupingexpression#695, count#697L])
+                                                         +- *(1) Project [zone#676, date_trunc(hour, ts#677, Some(UTC)) AS _groupingexpression#695]
+                                                            +- *(1) ColumnarToRow
+                                                               +- FileScan orc [zone#676,ts#677,year#678,month#679] Batched: true, DataFilters: [], Format: ORC, Location: InMemoryFileIndex(1 paths)[s3a://nyc-taxi/silver/trips2024], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<zone:int,ts:timestamp>
+                                             +- == Initial Plan ==
+                                                HashAggregate(keys=[zone#676, _groupingexpression#695], functions=[count(1)], output=[zone#676, hour#684, y#690L])
+                                                +- Exchange hashpartitioning(zone#676, _groupingexpression#695, 16), ENSURE_REQUIREMENTS, [plan_id=442]
+                                                   +- HashAggregate(keys=[zone#676, _groupingexpression#695], functions=[partial_count(1)], output=[zone#676, _groupingexpression#695, count#697L])
+                                                      +- Project [zone#676, date_trunc(hour, ts#677, Some(UTC)) AS _groupingexpression#695]
+                                                         +- FileScan orc [zone#676,ts#677,year#678,month#679] Batched: true, DataFilters: [], Format: ORC, Location: InMemoryFileIndex(1 paths)[s3a://nyc-taxi/silver/trips2024], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<zone:int,ts:timestamp>

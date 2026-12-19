@@ -1,0 +1,22 @@
+{
+  "spark": "3.5.5",
+  "master": "local[4]",
+  "java": "17.0.14",
+  "python": "3.11.9",
+  "raw_rows": 2964624,
+  "first_time": "2002-12-31 22:59:39",
+  "last_time": "2024-02-01 00:01:15",
+  "null_ts": 0,
+  "null_id": 0,
+  "quality": {
+    "outside_month": 18,
+    "unknown": 10360,
+    "outside_city": 1953,
+    "accepted": 2952293
+  },
+  "extra_same_zone_second": 102712,
+  "train_share": 0.8196624596850081,
+  "pairs": 22320,
+  "rides": 2418865,
+  "zeros": 216
+}

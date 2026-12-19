@@ -1,0 +1,81 @@
+AdaptiveSparkPlan isFinalPlan=false
++- Window [lag(y#1067L, -1, null) windowspecdefinition(zone#546, hour#1051 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -1, -1)) AS lag1#1073L, lag(y#1067L, -3, null) windowspecdefinition(zone#546, hour#1051 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -3, -3)) AS lag3#1074L, lag(y#1067L, -24, null) windowspecdefinition(zone#546, hour#1051 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -24, -24)) AS lag24#1075L, lag(y#1067L, -168, null) windowspecdefinition(zone#546, hour#1051 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -168, -168)) AS lag168#1076L, avg(y#1067L) windowspecdefinition(zone#546, hour#1051 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -3, -1)) AS avg3#1078, avg(y#1067L) windowspecdefinition(zone#546, hour#1051 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -24, -1)) AS avg24#1080, avg(y#1067L) windowspecdefinition(zone#546, hour#1051 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -168, -1)) AS avg168#1082], [zone#546], [hour#1051 ASC NULLS FIRST]
+   +- Sort [zone#546 ASC NULLS FIRST, hour#1051 ASC NULLS FIRST], false, 0
+      +- Project [zone#546, hour#1051, coalesce(y#559L, 0) AS y#1067L, hour(hour#1051, Some(UTC)) AS hod#1071, dayofweek(cast(hour#1051 as date)) AS dow#1072]
+         +- BroadcastHashJoin [zone#546, hour#1051], [zone#1057, hour#553], LeftOuter, BuildRight, false
+            :- BroadcastNestedLoopJoin BuildRight, Cross
+            :  :- InMemoryTableScan [zone#546]
+            :  :     +- InMemoryRelation [zone#546, rides#754L], StorageLevel(disk, memory, deserialized, 1 replicas)
+            :  :           +- AdaptiveSparkPlan isFinalPlan=true
+                              +- == Final Plan ==
+                                 TakeOrderedAndProject(limit=30, orderBy=[rides#754L DESC NULLS LAST,zone#546 ASC NULLS FIRST], output=[zone#546,rides#754L])
+                                 +- *(2) HashAggregate(keys=[zone#546], functions=[sum(y#559L)], output=[zone#546, rides#754L])
+                                    +- ShuffleQueryStage 1
+                                       +- Exchange hashpartitioning(zone#546, 8), ENSURE_REQUIREMENTS, [plan_id=855]
+                                          +- *(1) HashAggregate(keys=[zone#546], functions=[partial_sum(y#559L)], output=[zone#546, sum#803L])
+                                             +- *(1) Project [zone#546, y#559L]
+                                                +- *(1) Filter (isnotnull(hour#553) AND (hour#553 < 2024-01-25 00:00:00))
+                                                   +- TableCacheQueryStage 0
+                                                      +- InMemoryTableScan [hour#553, y#559L, zone#546], [isnotnull(hour#553), (hour#553 < 2024-01-25 00:00:00)]
+                                                            +- InMemoryRelation [zone#546, hour#553, y#559L], StorageLevel(disk, memory, deserialized, 1 replicas)
+                                                                  +- AdaptiveSparkPlan isFinalPlan=true
+                                    +- == Final Plan ==
+                                       *(2) HashAggregate(keys=[zone#546, _groupingexpression#564], functions=[count(1)], output=[zone#546, hour#553, y#559L])
+                                       +- ShuffleQueryStage 0
+                                          +- Exchange hashpartitioning(zone#546, _groupingexpression#564, 8), ENSURE_REQUIREMENTS, [plan_id=635]
+                                             +- *(1) HashAggregate(keys=[zone#546, _groupingexpression#564], functions=[partial_count(1)], output=[zone#546, _groupingexpression#564, count#566L])
+                                                +- *(1) Project [zone#546, date_trunc(hour, ts#545, Some(UTC)) AS _groupingexpression#564]
+                                                   +- *(1) ColumnarToRow
+                                                      +- FileScan orc [ts#545,zone#546,year#547,month#548] Batched: true, DataFilters: [], Format: ORC, Location: InMemoryFileIndex(1 paths)[file:./data/silver..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<ts:timestamp,zone:int>
+                                    +- == Initial Plan ==
+                                       HashAggregate(keys=[zone#546, _groupingexpression#564], functions=[count(1)], output=[zone#546, hour#553, y#559L])
+                                       +- Exchange hashpartitioning(zone#546, _groupingexpression#564, 8), ENSURE_REQUIREMENTS, [plan_id=576]
+                                          +- HashAggregate(keys=[zone#546, _groupingexpression#564], functions=[partial_count(1)], output=[zone#546, _groupingexpression#564, count#566L])
+                                             +- Project [zone#546, date_trunc(hour, ts#545, Some(UTC)) AS _groupingexpression#564]
+                                                +- FileScan orc [ts#545,zone#546,year#547,month#548] Batched: true, DataFilters: [], Format: ORC, Location: InMemoryFileIndex(1 paths)[file:./data/silver..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<ts:timestamp,zone:int>
+                              +- == Initial Plan ==
+                                 TakeOrderedAndProject(limit=30, orderBy=[rides#754L DESC NULLS LAST,zone#546 ASC NULLS FIRST], output=[zone#546,rides#754L])
+                                 +- HashAggregate(keys=[zone#546], functions=[sum(y#559L)], output=[zone#546, rides#754L])
+                                    +- Exchange hashpartitioning(zone#546, 8), ENSURE_REQUIREMENTS, [plan_id=791]
+                                       +- HashAggregate(keys=[zone#546], functions=[partial_sum(y#559L)], output=[zone#546, sum#803L])
+                                          +- Project [zone#546, y#559L]
+                                             +- Filter (isnotnull(hour#553) AND (hour#553 < 2024-01-25 00:00:00))
+                                                +- InMemoryTableScan [hour#553, y#559L, zone#546], [isnotnull(hour#553), (hour#553 < 2024-01-25 00:00:00)]
+                                                      +- InMemoryRelation [zone#546, hour#553, y#559L], StorageLevel(disk, memory, deserialized, 1 replicas)
+                                                            +- AdaptiveSparkPlan isFinalPlan=true
+                              +- == Final Plan ==
+                                 *(2) HashAggregate(keys=[zone#546, _groupingexpression#564], functions=[count(1)], output=[zone#546, hour#553, y#559L])
+                                 +- ShuffleQueryStage 0
+                                    +- Exchange hashpartitioning(zone#546, _groupingexpression#564, 8), ENSURE_REQUIREMENTS, [plan_id=635]
+                                       +- *(1) HashAggregate(keys=[zone#546, _groupingexpression#564], functions=[partial_count(1)], output=[zone#546, _groupingexpression#564, count#566L])
+                                          +- *(1) Project [zone#546, date_trunc(hour, ts#545, Some(UTC)) AS _groupingexpression#564]
+                                             +- *(1) ColumnarToRow
+                                                +- FileScan orc [ts#545,zone#546,year#547,month#548] Batched: true, DataFilters: [], Format: ORC, Location: InMemoryFileIndex(1 paths)[file:./data/silver..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<ts:timestamp,zone:int>
+                              +- == Initial Plan ==
+                                 HashAggregate(keys=[zone#546, _groupingexpression#564], functions=[count(1)], output=[zone#546, hour#553, y#559L])
+                                 +- Exchange hashpartitioning(zone#546, _groupingexpression#564, 8), ENSURE_REQUIREMENTS, [plan_id=576]
+                                    +- HashAggregate(keys=[zone#546, _groupingexpression#564], functions=[partial_count(1)], output=[zone#546, _groupingexpression#564, count#566L])
+                                       +- Project [zone#546, date_trunc(hour, ts#545, Some(UTC)) AS _groupingexpression#564]
+                                          +- FileScan orc [ts#545,zone#546,year#547,month#548] Batched: true, DataFilters: [], Format: ORC, Location: InMemoryFileIndex(1 paths)[file:./data/silver..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<ts:timestamp,zone:int>
+            :  +- BroadcastExchange IdentityBroadcastMode, [plan_id=1141]
+            :     +- Generate explode(org.apache.spark.sql.catalyst.expressions.UnsafeArrayData@29fd450c), false, [hour#1051]
+            :        +- Scan OneRowRelation[]
+            +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, int, false], input[1, timestamp, false]),false), [plan_id=1144]
+               +- Filter (isnotnull(zone#1057) AND isnotnull(hour#553))
+                  +- InMemoryTableScan [zone#1057, hour#553, y#559L], [isnotnull(zone#1057), isnotnull(hour#553)]
+                        +- InMemoryRelation [zone#1057, hour#553, y#559L], StorageLevel(disk, memory, deserialized, 1 replicas)
+                              +- AdaptiveSparkPlan isFinalPlan=true
+                                 +- == Final Plan ==
+                                    *(2) HashAggregate(keys=[zone#546, _groupingexpression#564], functions=[count(1)], output=[zone#546, hour#553, y#559L])
+                                    +- ShuffleQueryStage 0
+                                       +- Exchange hashpartitioning(zone#546, _groupingexpression#564, 8), ENSURE_REQUIREMENTS, [plan_id=635]
+                                          +- *(1) HashAggregate(keys=[zone#546, _groupingexpression#564], functions=[partial_count(1)], output=[zone#546, _groupingexpression#564, count#566L])
+                                             +- *(1) Project [zone#546, date_trunc(hour, ts#545, Some(UTC)) AS _groupingexpression#564]
+                                                +- *(1) ColumnarToRow
+                                                   +- FileScan orc [ts#545,zone#546,year#547,month#548] Batched: true, DataFilters: [], Format: ORC, Location: InMemoryFileIndex(1 paths)[file:./data/silver..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<ts:timestamp,zone:int>
+                                 +- == Initial Plan ==
+                                    HashAggregate(keys=[zone#546, _groupingexpression#564], functions=[count(1)], output=[zone#546, hour#553, y#559L])
+                                    +- Exchange hashpartitioning(zone#546, _groupingexpression#564, 8), ENSURE_REQUIREMENTS, [plan_id=576]
+                                       +- HashAggregate(keys=[zone#546, _groupingexpression#564], functions=[partial_count(1)], output=[zone#546, _groupingexpression#564, count#566L])
+                                          +- Project [zone#546, date_trunc(hour, ts#545, Some(UTC)) AS _groupingexpression#564]
+                                             +- FileScan orc [ts#545,zone#546,year#547,month#548] Batched: true, DataFilters: [], Format: ORC, Location: InMemoryFileIndex(1 paths)[file:./data/silver..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<ts:timestamp,zone:int>

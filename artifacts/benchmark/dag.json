@@ -1,0 +1,22 @@
+{
+  "application": "local-1797699384293",
+  "adaptive": false,
+  "orc_zstd": {
+    "job": 0,
+    "stages": [
+      0,
+      1
+    ],
+    "sql": 0,
+    "trips": 41017523
+  },
+  "prune_dec": {
+    "job": 1,
+    "stages": [
+      2,
+      3
+    ],
+    "sql": 1,
+    "trips": 3655979
+  }
+}

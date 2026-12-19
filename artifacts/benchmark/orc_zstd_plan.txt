@@ -1,0 +1,6 @@
+*(2) HashAggregate(keys=[zone#0, _groupingexpression#17], functions=[count(1)], output=[zone#0, hod#9, rides#13L])
++- Exchange hashpartitioning(zone#0, _groupingexpression#17, 16), ENSURE_REQUIREMENTS, [plan_id=24]
+   +- *(1) HashAggregate(keys=[zone#0, _groupingexpression#17], functions=[partial_count(1)], output=[zone#0, _groupingexpression#17, count#19L])
+      +- *(1) Project [zone#0, hour(ts#1, Some(UTC)) AS _groupingexpression#17]
+         +- *(1) ColumnarToRow
+            +- FileScan orc [zone#0,ts#1,month#2] Batched: true, DataFilters: [], Format: ORC, Location: InMemoryFileIndex(1 paths)[s3a://nyc-taxi/benchmark/2024/orc_zstd], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<zone:int,ts:timestamp>

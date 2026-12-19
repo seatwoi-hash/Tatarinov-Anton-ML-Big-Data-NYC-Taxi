@@ -1,0 +1,81 @@
+{
+  "winner": "gbt",
+  "criterion": "November MAE",
+  "results": {
+    "linear": {
+      "rows": 16530,
+      "model": "linear",
+      "weekly": {
+        "mae": 30.817120387174835,
+        "rmse": 53.33574952935825,
+        "wape_pct": 22.9873278117574
+      },
+      "scores": {
+        "mae": 21.43477753628843,
+        "rmse": 33.10400004850076,
+        "wape_pct": 15.988783235042769
+      },
+      "gain_pct": 30.44522892797945,
+      "fit_seconds": 3.6537372500024503,
+      "predict_seconds": 0.716474916000152,
+      "params": {
+        "regParam": 0.1,
+        "elasticNetParam": 0.0,
+        "solver": "normal"
+      },
+      "reload_match": true
+    },
+    "forest": {
+      "rows": 16530,
+      "model": "forest",
+      "weekly": {
+        "mae": 30.817120387174835,
+        "rmse": 53.33574952935825,
+        "wape_pct": 22.9873278117574
+      },
+      "scores": {
+        "mae": 19.993349042029713,
+        "rmse": 30.80118077701832,
+        "wape_pct": 14.913582538207951
+      },
+      "gain_pct": 35.122591628157615,
+      "fit_seconds": 13.640075540999533,
+      "predict_seconds": 1.1500840829976369,
+      "params": {
+        "numTrees": 40,
+        "maxDepth": 9,
+        "minInstancesPerNode": 10,
+        "seed": 42,
+        "maxBins": 64
+      },
+      "reload_match": true
+    },
+    "gbt": {
+      "rows": 16530,
+      "model": "gbt",
+      "weekly": {
+        "mae": 30.817120387174835,
+        "rmse": 53.33574952935825,
+        "wape_pct": 22.9873278117574
+      },
+      "scores": {
+        "mae": 19.172076414126646,
+        "rmse": 29.270744661586093,
+        "wape_pct": 14.300972960049958
+      },
+      "gain_pct": 37.78757984764374,
+      "fit_seconds": 21.838459499995224,
+      "predict_seconds": 0.37521116698917467,
+      "params": {
+        "maxIter": 40,
+        "maxDepth": 6,
+        "minInstancesPerNode": 10,
+        "stepSize": 0.1,
+        "seed": 42,
+        "maxBins": 64
+      },
+      "reload_match": true
+    }
+  },
+  "selected_utc": "2026-12-19T16:41:53.671913+00:00"
+}

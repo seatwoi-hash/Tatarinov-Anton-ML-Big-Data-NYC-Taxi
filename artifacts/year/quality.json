@@ -1,0 +1,27 @@
+{
+  "spark": "3.5.5",
+  "master": "local[4]",
+  "quality": {
+    "outside_year": 56,
+    "outside_city": 29941,
+    "accepted": 41017523,
+    "unknown": 122200
+  },
+  "raw_rows": 41169720,
+  "parquet_bytes": 693001713,
+  "train_share": 0.7940176587848464,
+  "dst_city": {
+    "2024-11-03 01:00:00": 9834,
+    "2024-03-10 02:00:00": null
+  },
+  "pairs": 263520,
+  "rides": 32579867,
+  "zeros": 1757,
+  "usable": 248340,
+  "split": {
+    "test": 22320,
+    "train": 209490,
+    "validation": 16530
+  },
+  "etl_seconds": 93.40072541599511
+}

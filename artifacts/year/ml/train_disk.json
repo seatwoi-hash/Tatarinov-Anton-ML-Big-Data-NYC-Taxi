@@ -1,0 +1,26 @@
+[
+  {
+    "stage": "before_linear",
+    "utc": "2026-12-19T16:40:44.074469+00:00",
+    "mac_gib": 9.488,
+    "docker_gib": 6.138
+  },
+  {
+    "stage": "after_linear",
+    "utc": "2026-12-19T16:41:05.910439+00:00",
+    "mac_gib": 9.198,
+    "docker_gib": 6.137
+  },
+  {
+    "stage": "after_forest",
+    "utc": "2026-12-19T16:41:28.738219+00:00",
+    "mac_gib": 8.185,
+    "docker_gib": 6.136
+  },
+  {
+    "stage": "after_gbt",
+    "utc": "2026-12-19T16:41:53.653704+00:00",
+    "mac_gib": 8.143,
+    "docker_gib": 6.135
+  }
+]

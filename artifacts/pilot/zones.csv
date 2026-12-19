@@ -1,0 +1,31 @@
+zone,rides,borough,name,service
+132,116669,Queens,JFK Airport,Airports
+161,108245,Manhattan,Midtown Center,Yellow Zone
+237,107094,Manhattan,Upper East Side South,Yellow Zone
+236,102723,Manhattan,Upper East Side North,Yellow Zone
+230,82098,Manhattan,Times Sq/Theatre District,Yellow Zone
+162,80757,Manhattan,Midtown East,Yellow Zone
+142,80458,Manhattan,Lincoln Square East,Yellow Zone
+186,79750,Manhattan,Penn Station/Madison Sq West,Yellow Zone
+138,69795,Queens,LaGuardia Airport,Airports
+239,68582,Manhattan,Upper West Side South,Yellow Zone
+163,64450,Manhattan,Midtown North,Yellow Zone
+170,62942,Manhattan,Murray Hill,Yellow Zone
+68,58623,Manhattan,East Chelsea,Yellow Zone
+48,58404,Manhattan,Clinton East,Yellow Zone
+234,56888,Manhattan,Union Sq,Yellow Zone
+141,56261,Manhattan,Lenox Hill West,Yellow Zone
+140,49949,Manhattan,Lenox Hill East,Yellow Zone
+238,49529,Manhattan,Upper West Side North,Yellow Zone
+249,49338,Manhattan,West Village,Yellow Zone
+164,49297,Manhattan,Midtown South,Yellow Zone
+79,49005,Manhattan,East Village,Yellow Zone
+263,45298,Manhattan,Yorkville West,Yellow Zone
+107,44602,Manhattan,Gramercy,Yellow Zone
+229,41735,Manhattan,Sutton Place/Turtle Bay North,Yellow Zone
+246,37844,Manhattan,West Chelsea/Hudson Yards,Yellow Zone
+43,37589,Manhattan,Central Park,Yellow Zone
+100,36967,Manhattan,Garment District,Yellow Zone
+90,34967,Manhattan,Flatiron,Yellow Zone
+262,32033,Manhattan,Yorkville East,Yellow Zone
+114,30392,Manhattan,Greenwich Village South,Yellow Zone

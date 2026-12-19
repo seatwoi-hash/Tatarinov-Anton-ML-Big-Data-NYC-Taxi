@@ -1,0 +1,4 @@
+variant,files,bytes,write_seconds
+orc_zstd,12,144400199,21.9061
+parquet_zstd,12,201898913,17.9355
+orc_none,12,246706196,16.9744

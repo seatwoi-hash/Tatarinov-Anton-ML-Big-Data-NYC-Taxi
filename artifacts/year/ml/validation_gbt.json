@@ -1,0 +1,26 @@
+{
+  "rows": 16530,
+  "model": "gbt",
+  "weekly": {
+    "mae": 30.817120387174835,
+    "rmse": 53.33574952935825,
+    "wape_pct": 22.9873278117574
+  },
+  "scores": {
+    "mae": 19.172076414126646,
+    "rmse": 29.270744661586093,
+    "wape_pct": 14.300972960049958
+  },
+  "gain_pct": 37.78757984764374,
+  "fit_seconds": 21.838459499995224,
+  "predict_seconds": 0.37521116698917467,
+  "params": {
+    "maxIter": 40,
+    "maxDepth": 6,
+    "minInstancesPerNode": 10,
+    "stepSize": 0.1,
+    "seed": 42,
+    "maxBins": 64
+  },
+  "reload_match": true
+}

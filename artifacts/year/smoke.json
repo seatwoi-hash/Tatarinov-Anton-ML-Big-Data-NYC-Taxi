@@ -1,0 +1,6 @@
+{
+  "path": "s3a://nyc-taxi/checks/roundtrip",
+  "spark": "3.5.5",
+  "rows": 1000,
+  "match": true
+}

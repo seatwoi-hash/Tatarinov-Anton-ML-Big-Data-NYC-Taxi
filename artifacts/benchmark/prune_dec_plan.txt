@@ -1,0 +1,7 @@
+*(2) HashAggregate(keys=[zone#20, _groupingexpression#37], functions=[count(1)], output=[zone#20, hod#29, rides#33L])
++- Exchange hashpartitioning(zone#20, _groupingexpression#37, 16), ENSURE_REQUIREMENTS, [plan_id=66]
+   +- *(1) HashAggregate(keys=[zone#20, _groupingexpression#37], functions=[partial_count(1)], output=[zone#20, _groupingexpression#37, count#39L])
+      +- *(1) Project [zone#20, hour(ts#21, Some(UTC)) AS _groupingexpression#37]
+         +- *(1) Filter (isnotnull(ts#21) AND (month(cast(ts#21 as date)) = 12))
+            +- *(1) ColumnarToRow
+               +- FileScan orc [zone#20,ts#21,month#22] Batched: true, DataFilters: [isnotnull(ts#21), (month(cast(ts#21 as date)) = 12)], Format: ORC, Location: InMemoryFileIndex(1 paths)[s3a://nyc-taxi/benchmark/2024/orc_zstd], PartitionFilters: [isnotnull(month#22), (month#22 = 12)], PushedFilters: [IsNotNull(ts)], ReadSchema: struct<zone:int,ts:timestamp>

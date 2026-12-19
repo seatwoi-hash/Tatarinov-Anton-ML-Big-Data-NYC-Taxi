@@ -1,0 +1,17 @@
+.venv/
+.env*
+__pycache__/
+.DS_Store
+data/
+.cache/
+spark-warehouse/
+artifacts/pilot/events/
+artifacts/pilot/model/
+*.log
+artifacts/year/events/
+artifacts/year/ml/models/
+artifacts/Spark-benchmark-2024.zip
+.venv-dashboard/
+artifacts/NYC-Taxi-dashboard.zip
+reports/~$*
+reports/*.zip
