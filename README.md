@@ -2,7 +2,7 @@
 
 Проект прогнозирует число посадок в 30 зонах Нью-Йорка на следующий час по данным Yellow Taxi за весь 2024 год. На декабрьском тесте средняя абсолютная ошибка бустинга составила 20,70 поездки на зону за час против 41,14 у базовой модели Seasonal Naive.
 
-[Эксперименты Spark](artifacts/benchmark/README.md)
+[Отчёт PDF](reports/Tatarinov_Anton_NYC_Taxi.pdf) · [Отчёт Word](reports/Tatarinov_Anton_NYC_Taxi.docx) · [Презентация PowerPoint](reports/Tatarinov_Anton_NYC_Taxi.pptx) · [Эксперименты Spark](artifacts/benchmark/README.md)
 
 ## Интерактивный дашборд
 
