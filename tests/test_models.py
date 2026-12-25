@@ -9,7 +9,7 @@ import pyarrow.parquet as pq
 DIR = Path("artifacts/year/ml")
 
 
-@unittest.skipUnless((DIR / "test.json").exists(), "Run make train and make evaluate first")
+@unittest.skipUnless((DIR / "test.json").exists(), "Сначала выполните make train и make evaluate.")
 class Forecasts(unittest.TestCase):
     def check_scores(self, split, result, size, month):
         data = pq.read_table(DIR / f"{split}_{result['model']}.parquet").to_pydict()

@@ -1,4 +1,4 @@
-"""Simplify NYC TLC boundaries in their original NY State Plane projection (US feet)."""
+"""Упрощает контуры зон такси на карте и сохраняет исходную систему координат."""
 import csv
 import hashlib
 import json

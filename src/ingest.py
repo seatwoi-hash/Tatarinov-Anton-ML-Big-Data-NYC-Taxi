@@ -28,7 +28,7 @@ def ingest(fs, key, expected):
     with file.open("rb") as stream:
         checksum = digest(stream)
     if expected and checksum != expected:
-        raise ValueError(f"Unexpected SHA-256 for {file}")
+        raise ValueError(f"Не совпала контрольная сумма SHA-256 файла {file}.")
     info = dict(url=BASE + key, bytes=file.stat().st_size, sha256=checksum)
     if name.endswith(".parquet"):
         source = pq.ParquetFile(file)

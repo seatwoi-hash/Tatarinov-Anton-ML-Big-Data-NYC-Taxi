@@ -1,4 +1,4 @@
-"""Verify object metadata and cross-check annual and December benchmark results."""
+"""Проверяет свойства файлов и результаты экспериментов за весь год и за декабрь."""
 import csv
 import json
 from pyarrow import orc, parquet
@@ -44,7 +44,7 @@ def inspect_files(fs):
         writer = csv.DictWriter(stream, fieldnames=rows[0])
         writer.writeheader()
         writer.writerows(sorted(rows, key=lambda r: (r["variant"], r["month"])))
-    print("Validated", len(rows), "objects")
+    print("Проверено объектов:", len(rows))
 
 
 if __name__ == "__main__":

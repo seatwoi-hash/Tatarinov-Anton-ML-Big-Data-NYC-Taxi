@@ -17,7 +17,7 @@ for key, label, color, style in [
     ("y", "Факт", "#162a42", "-"),
     ("lr", "Линейная регрессия", "#00887f", "-")]:
     ax.plot([float(r[key]) for r in rows], style, color=color, label=label, lw=1.8)
-ax.set_title(f"{zone['name']}   /   Посадки по часам, 25–31 января 2024 года", loc="left", fontsize=17, pad=40)
+ax.set_title(f"{zone['name']}   /   Посадки по часам, с 25 по 31 января 2024 года", loc="left", fontsize=17, pad=40)
 ax.legend(ncol=3, loc="lower left", bbox_to_anchor=(0, 1), frameon=False, borderaxespad=0)
 ax.set_xticks(range(0, 168, 24), [f"{i} янв" for i in range(25, 32)])
 ax.set(xlim=(0, 167), ylim=(0, None), ylabel="Поездок за час", xlabel="Местное время Нью-Йорка")

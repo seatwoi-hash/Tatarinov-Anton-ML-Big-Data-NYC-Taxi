@@ -1,4 +1,4 @@
-"""Render median action times and the ranges of the three measured runs."""
+"""Показывает на графике медиану, минимум и максимум времени по трём запускам."""
 import csv
 from pathlib import Path
 import matplotlib
@@ -34,5 +34,5 @@ for ax, rows, title in zip(axes, variants, ["Весь год, 41 млн поез
     ax.tick_params(length=0)
     ax.grid(axis="x", alpha=.2)
     ax.set_axisbelow(True)
-fig.supxlabel("Подписи показывают медиану трёх запусков, линии — диапазон времени. Прогрев и заполнение кеша исключены.", fontsize=10)
+fig.supxlabel("Числа показывают медиану трёх запусков. Линии соединяют минимум и максимум. Прогрев и заполнение кеша не учитываются.", fontsize=10)
 fig.savefig(out / "timings.png", dpi=150)

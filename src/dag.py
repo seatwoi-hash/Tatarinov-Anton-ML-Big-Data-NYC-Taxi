@@ -1,4 +1,4 @@
-"""Capture live Spark UI pages of a separate, untimed DAG demonstration."""
+"""Отдельно запускает Spark без замера времени и делает снимки графа выполнения задач."""
 import json
 from urllib.request import urlopen
 from playwright.sync_api import sync_playwright
@@ -29,7 +29,12 @@ def capture(s, browser, name, frame, label):
     page.locator("#dag-viz-graph svg").first.wait_for()
     page.mouse.move(1100, 250)
     page.locator(".tooltip").first.wait_for(state="hidden")
-    page.screenshot(path=str(OUT / f"{name}_dag.png"), full_page=True)
+    graph = page.locator("#dag-viz-graph svg").first.bounding_box()
+    if not graph:
+        raise RuntimeError("Не удалось определить границы графа Spark.")
+    clip = {"x": 0, "y": 0, "width": page.viewport_size["width"],
+            "height": graph["y"] + graph["height"] + 4}
+    page.screenshot(path=str(OUT / f"{name}_dag.png"), clip=clip)
     page.goto(f"{ui}/SQL/execution/?id={sql['id']}", wait_until="networkidle")
     page.locator("svg").first.wait_for()
     page.screenshot(path=str(OUT / f"{name}_sql.png"), full_page=True)
@@ -40,15 +45,15 @@ def capture(s, browser, name, frame, label):
 if __name__ == "__main__":
     spark = session(4, ui=True, app="NYC Taxi 2024")
     try:
-        # Keep shuffle and reduce stages in the same job for the screenshot.
+        # Оставляем оба этапа в одном задании, чтобы они попали на один снимок.
         spark.conf.set("spark.sql.adaptive.enabled", "false")
         spark.conf.set("spark.sql.files.minPartitionNum", 4)
         spark.conf.set("spark.sql.files.maxPartitionBytes", 32 * 1024**2)
         with sync_playwright() as pw:
             browser = pw.chromium.launch(channel="chrome", headless=True)
             data = {"application": spark.sparkContext.applicationId, "adaptive": False}
-            for key, label in [("orc_zstd", "2024 | ORC ZSTD | Pickups by zone and hour"),
-                               ("prune_dec", "December | Partition pruning | Pickups by zone and hour")]:
+            for key, label in [("orc_zstd", "2024 год | ORC с ZSTD | Посадки по зонам и часам"),
+                               ("prune_dec", "Декабрь | Чтение одной партиции | Посадки по зонам и часам")]:
                 data[key] = capture(spark, browser, key, source(spark, key), label)
             browser.close()
             (OUT / "dag.json").write_text(json.dumps(data, indent=2))

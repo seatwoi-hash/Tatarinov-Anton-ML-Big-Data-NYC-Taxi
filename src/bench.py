@@ -1,4 +1,4 @@
-"""Measure Spark actions on identical 2024 taxi data in local MinIO."""
+"""Измеряет время работы Spark на одних и тех же данных за 2024 год из MinIO."""
 import csv
 import hashlib
 import json
@@ -42,7 +42,7 @@ def disk(stage):
     log("space.csv", dict(utc=datetime.now(timezone.utc).isoformat(), stage=stage,
                           mac_gib=round(mac, 3), docker_gib=round(docker, 3)))
     if min(mac, docker) < 2:
-        raise RuntimeError("Less than 2 GiB available")
+        raise RuntimeError("На диске осталось меньше 2 ГиБ.")
 
 
 def prepare(s):
@@ -104,7 +104,7 @@ def run(s, threads):
             timed(s, frames[name], name, rep, threads)
     if threads == 4:
         disk("cache_fill")
-        s.sparkContext.setJobGroup("fill_cache", "Cache fill")
+        s.sparkContext.setJobGroup("fill_cache", "Заполнение кеша")
         start = time.perf_counter()
         cached = frames["orc_zstd"].cache()
         assert cached.count() == 41017523

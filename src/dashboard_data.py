@@ -1,4 +1,4 @@
-"""Export only the columns needed by the local dashboard, without S3 credentials."""
+"""Сохраняет только нужные дашборду столбцы. Ключи доступа к S3 в файл не попадают."""
 from pathlib import Path
 import pyarrow.parquet as pq
 import pyarrow.compute as pc

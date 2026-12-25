@@ -1,4 +1,4 @@
-"""Verify local artifacts against MinIO and forecast inputs against Gold."""
+"""Сравнивает файлы с копиями в MinIO и проверяет данные для прогноза по таблице Gold."""
 from pathlib import Path
 import pyarrow.parquet as pq
 from storage import client, BUCKET
@@ -20,4 +20,4 @@ for path in base.glob("*.parquet"):
     assert len(rows) == sum(v[2] == split for v in expected.values())
     for r in rows:
         assert expected[r["zone"], r["hour"]] == (r["y"], r["weekly"], split)
-    print(path.name, len(rows), "OK")
+    print(path.name, len(rows), "Проверка пройдена")

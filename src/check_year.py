@@ -1,4 +1,4 @@
-"""Reconcile Spark results with independent, month-at-a-time NumPy calculations."""
+"""Заново считает показатели за каждый месяц в NumPy и сверяет их с результатами Spark."""
 import csv
 import json
 from pathlib import Path

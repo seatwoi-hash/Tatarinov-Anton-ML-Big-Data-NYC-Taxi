@@ -1,4 +1,4 @@
-"""Integration checks with real widgets and independent reads of prediction files."""
+"""Проверяет фильтры дашборда и сравнивает его показатели с данными из файлов прогнозов."""
 from datetime import date
 import json
 from pathlib import Path
@@ -42,7 +42,7 @@ assert float(metrics()[3])==round(scores["scores"]["rmse"],2)
 assert float(metrics()[4].strip("%"))==round(scores["scores"]["wape_pct"],2)
 app.selectbox[0].set_value(161)
 app.date_input[0].set_value((date(2024,12,5),date(2024,12,7)))
-app.selectbox[1].set_value("Пик · 07–09 и 16–19")
+app.selectbox[1].set_value("Пик с 7 до 10 и с 16 до 20")
 app.run()
 stamp=pd.to_datetime(pred.hour)
 sample=pred[(pred.zone==161)&stamp.dt.day.between(5,7)&stamp.dt.hour.isin([7,8,9,16,17,18,19])]
@@ -51,4 +51,4 @@ app.radio[0].set_value("Эксперименты Spark").run()
 for label,expected in [("Форматы и сжатие",4.66),("Кеш",1.71),("Партиции",1.55),("Потоки",5.00)]:
     app.selectbox[0].set_value(label).run()
     assert float(metrics()[1].strip("с"))==expected
-print("Dashboard filters, metrics and four benchmark views verified")
+print("Проверены фильтры, показатели и все четыре раздела экспериментов Spark.")

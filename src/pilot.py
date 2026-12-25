@@ -55,7 +55,7 @@ def etl(s, stats):
              .schema("zone int, borough string, name string, service string")
              .csv("data/bronze/taxi_zone_lookup.csv"))
     assert zones.count() == zones.select("zone").distinct().count() == 265
-    # Store local wall-clock labels without applying a UTC offset.
+    # Сохраняем местное время посадки без пересчёта в UTC.
     df = (raw.selectExpr("cast(PULocationID as int) zone",
                          "cast(tpep_pickup_datetime as timestamp) ts")
           .join(F.broadcast(zones), "zone", "left"))

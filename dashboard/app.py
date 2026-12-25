@@ -1,4 +1,4 @@
-"""Offline dashboard for the NYC Taxi Spark project."""
+"""Дашборд показывает результаты анализа поездок NYC Taxi и работает без интернета."""
 import json
 from datetime import date
 from pathlib import Path
@@ -210,7 +210,7 @@ def profile():
     with st.container(border=True):
         st.subheader("Будни и выходные")
         fig = go.Figure()
-        for mask, label, color in [(s.index.dayofweek<5,"Пн–Пт",TEAL),(s.index.dayofweek>=5,"Сб–Вс",GOLD)]:
+        for mask, label, color in [(s.index.dayofweek<5,"Будни",TEAL),(s.index.dayofweek>=5,"Выходные",GOLD)]:
             v=s[mask].groupby(s[mask].index.hour).mean()
             fig.add_scatter(x=v.index, y=v, name=label, line=dict(color=color,width=3))
         fig.update_xaxes(dtick=1,ticksuffix=" ч")
@@ -227,7 +227,7 @@ def errors():
         interval = st.date_input("Интервал в декабре", (date(2024,12,1), date(2024,12,31)),
                                  min_value=date(2024,12,1), max_value=date(2024,12,31), format="DD.MM.YYYY")
     with c:
-        period = st.selectbox("Часы", ["Все часы","Пик · 07–09 и 16–19","Остальные"])
+        period = st.selectbox("Часы", ["Все часы","Пик с 7 до 10 и с 16 до 20","Остальные"])
     if len(interval)!=2:
         st.info("Выберите конец интервала.")
         return
@@ -238,13 +238,13 @@ def errors():
     frame = all_rows[all_rows.zone==zone] if zone else all_rows
     gain = (1-frame.ae.mean()/frame.base.mean())*100 if frame.base.sum() else None
     metrics([("MAE · неделей ранее",num(frame.base.mean(),2)), ("MAE · GBT", num(frame.ae.mean(),2)),
-             ("Снижение MAE",num(gain,2)+" %" if gain is not None else "—"),
+             ("Снижение MAE",num(gain,2)+" %" if gain is not None else "Нет данных"),
              ("RMSE · GBT",num(np.sqrt((frame.error**2).mean()),2)),
-             ("WAPE · GBT",num(100*frame.ae.sum()/frame.y.sum(),2)+" %" if frame.y.sum() else "—")])
+             ("WAPE · GBT",num(100*frame.ae.sum()/frame.y.sum(),2)+" %" if frame.y.sum() else "Нет данных")])
     st.caption(f"{num(len(frame))} наблюдений. Метрики считаются по парам «зона × час». Пиковые часы заданы по времени начала интервала.")
     with st.container(border=True):
         st.subheader("Прогноз и факт")
-        # Do not connect separate peak periods with misleading lines.
+        # Если выбрана часть часов, складываем поездки за эти часы по дням.
         if period == "Все часы":
             line(frame)
         else:
@@ -308,7 +308,7 @@ def benchmarks():
             result["Размер, МБ"]=[sizes.loc[k,"bytes"]/1e6 for k,t in keys]
             st.write("По одному файлу на месяц. ORC с ZSTD компактнее, а диапазоны времени чтения пересекаются.")
         else:
-            st.write(f"Ускорение последнего варианта относительно первого — {num(med.iloc[0]/med.iloc[-1],2)}×.")
+            st.write(f"Последний вариант работает в {num(med.iloc[0]/med.iloc[-1],2)} раза быстрее первого.")
         if mode=="Кеш":
             st.caption(f"Заполнение кеша заняло ещё {num(fill,2)} с.")
         if mode=="Партиции":
@@ -329,4 +329,4 @@ pages={"Карта и прогноз":overview,"Профиль спроса":pro
 section = st.radio("Раздел", list(pages), horizontal=True, label_visibility="collapsed")
 pages[section]()
 st.divider()
-st.caption("Источник — NYC TLC Yellow Taxi. Спрос измеряется по состоявшимся поездкам. Бустинг выбран по ноябрю и проверен на декабре без дообучения.")
+st.caption("Данные о поездках жёлтого такси публикует NYC TLC. Спрос оцениваем по числу поездок. Бустинг выбрали по результатам ноября и проверили на декабре без дообучения.")

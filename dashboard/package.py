@@ -1,4 +1,4 @@
-"""Bundle just the files needed to run offline after installing dependencies."""
+"""Собирает в архив файлы для запуска дашборда без интернета."""
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 

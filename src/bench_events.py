@@ -1,4 +1,4 @@
-"""Export input-stage counters without copying user paths from Spark event logs."""
+"""По журналам Spark определяет, сколько записей и байтов прочитано за каждый запуск."""
 import csv
 import json
 from pathlib import Path
@@ -24,7 +24,7 @@ def extract(path):
                 metrics = event["Task Metrics"]["Input Metrics"]
                 if not group or not metrics["Records Read"]:
                     continue
-                # A subsequent cache fill may inherit the previous action's job group.
+                # Берём только первый этап чтения, чтобы не учитывать последующее заполнение кеша.
                 row = stats.setdefault(group, dict(group=group, application=path.name, stage=stage,
                                                     tasks=0, input_bytes=0, input_records=0))
                 if row["stage"] == stage:

@@ -1,4 +1,4 @@
-"""Sequential Spark ML training. Selection and final test are separate runs."""
+"""Обучает модели по очереди в Spark ML. Выбор модели и итоговую проверку запускают отдельно."""
 import json
 import shutil
 import subprocess
@@ -116,7 +116,7 @@ def train():
     results = {}
     reference = None
     for name in PARAMS:
-        print("Fitting", name)
+        print("Обучение модели:", name)
         estimator = pipeline(name)
         start = perf_counter()
         model = estimator.fit(training)
@@ -144,7 +144,7 @@ def train():
     winner = min(results, key=lambda n: results[n]["scores"]["mae"])
     save("selection", dict(winner=winner, criterion="November MAE", results=results,
                            selected_utc=datetime.now(timezone.utc).isoformat()))
-    print("Selected", winner)
+    print("Выбрана модель:", winner)
 
 
 def evaluate():
